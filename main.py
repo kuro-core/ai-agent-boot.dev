@@ -55,7 +55,6 @@ def main():
             for tool_call in message.tool_calls:
                 if tool_call.type != "function":
                     continue
-#                function_args = json.loads(tool_call.function.arguments or "{}")
                 result_message = call_function(tool_call, args.verbose)
                 messages.append(result_message)
                 if not result_message['content']:
